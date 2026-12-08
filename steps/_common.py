@@ -37,6 +37,9 @@ def machine() -> dict:
                 info["gpu"] = gpu.stdout.strip().splitlines()[0]
         else:
             info["chip"] = platform.processor()
+            gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture_output=True, text=True)
+            if gpu.returncode == 0 and gpu.stdout.strip():
+                info["gpu"] = gpu.stdout.strip().splitlines()[0]
     except Exception:  # noqa: BLE001 - metadata is best effort
         pass
     return info

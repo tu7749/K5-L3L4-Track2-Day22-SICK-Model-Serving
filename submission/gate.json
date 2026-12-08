@@ -1,6 +1,6 @@
 {
- "max_mean_kld": null,
- "min_same_top_pct": null,
- "max_vi_drop_pts": null,
- "why": ""
+ "max_mean_kld": 0.08,
+ "min_same_top_pct": 88,
+ "max_vi_drop_pts": 7,
+ "why": "Trợ lý Vận hành phải trả mã đơn/biển số/số liệu chính xác nên đòi phân phối gần bản 16 bit (mean KLD ≤ 0,08, ≥ 88 % token đầu trùng); 30 câu tiếng Việt thì 1 câu = 3,33 điểm, nên cho tụt tối đa 2 câu (≤ 7 điểm) để không đánh trượt vì nhiễu 1 câu."
 }
